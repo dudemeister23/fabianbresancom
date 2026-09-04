@@ -1,12 +1,34 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ArrowDown, Plus, Minus, Menu, X, Pause, Play } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, Plus, Minus, Menu, X, Pause, Play, BookOpen, Microscope } from 'lucide-react';
 import './styles.css';
 
-const work = [
-  { category: 'Ophthalmology', title: 'A clearer view of geographic atrophy.', label: 'PHYSICIAN EDUCATION / ASRS 2026', description: 'Scientific direction for an imaging-focused geographic atrophy program with retina specialists Arshad Khanani and Glenn Jaffe, presented in conjunction with ASRS 2026.', detail: 'The work brings imaging biomarkers, diagnostic tools, and clinical-trial evidence into education for ophthalmologists. My role connects the scientific evidence, faculty perspective, and educational design.', tags: ['Retina', 'Clinical evidence', 'Faculty collaboration'], art: 'retina' },
-  { category: 'Physician education', title: 'Evidence physicians can put to work.', label: 'INDEPENDENT MEDICAL EDUCATION', description: 'Educational strategy across ophthalmology, endocrinology, gastroenterology, and other complex therapeutic areas, from practice-gap analysis to outcomes measurement.', detail: 'At MLI, I lead scientific direction across the independent education lifecycle. Earlier at MedEdicus, I directed ophthalmology portfolios and a cross-functional team creating symposia, webcasts, podcasts, and interactive programs.', tags: ['Educational design', 'KOL engagement', 'Outcomes'], art: 'waves' },
-  { category: 'Medical intelligence', title: 'Better systems behind the science.', label: 'EVIDENCE INFRASTRUCTURE', description: 'Medical-intelligence systems for literature surveillance, evidence mapping, and scientific-accuracy auditing, built and deployed for daily use.', detail: 'I design the infrastructure that supports scientific judgment: finding relevant literature, connecting claims to evidence, and bringing accuracy checks into the review process. Human scientific oversight remains central.', tags: ['Literature surveillance', 'Evidence mapping', 'Quality control'], art: 'network' },
+const programs = [
+  {
+    id: 'ga-webcast', label: 'MEDEDICUS / CE WEBCAST', image: '/images/portfolio/geographic-atrophy-webcast.jpg',
+    title: 'Complement Inhibition in Geographic Atrophy', subtitle: 'Slowing Progression With Novel Treatments',
+    faculty: 'Steven Ferrucci, OD, FAAO · Arshad M. Khanani, MD, MA',
+    description: 'I worked with Steven Ferrucci and Arshad Khanani on this optometry program, bringing the evolving GA treatment landscape into a discussion of diagnosis and referral.',
+    href: 'https://www.youtube.com/watch?v=Kb1hqm0W8c0', action: 'Watch the webcast', className: 'sand',
+  },
+  {
+    id: 'dry-eye', label: 'MEDEDICUS / CME & CE PODCAST', image: '/images/portfolio/evaporative-dry-eye-podcast.jpg',
+    title: 'Discussing Evaporative Dry Eye', subtitle: 'Updates on Diagnosis and New Treatments',
+    faculty: 'Leslie E. O’Dell, OD, FAAO · Lisa M. Nijm, MD, JD',
+    description: 'I worked with Leslie O’Dell and Lisa Nijm on a conversation about evaporative dry eye, connecting clinical perspectives from optometry and ophthalmology in an accessible audio format.',
+    href: 'https://www.youtube.com/watch?v=C61gcBHavvA', action: 'Listen to the podcast', className: 'peach',
+  },
 ];
+
+const jobs = [
+  { date: '2026 / PRESENT', company: 'Medical Learning Institute', role: 'VP, Medical & Scientific Strategy', body: 'Lead scientific strategy, evidence synthesis, faculty engagement, educational design, and outcomes measurement across independent medical education. Build the medical-intelligence and portfolio-review systems supporting that work.' },
+  { date: '2022 / 2025', company: 'MedEdicus', role: 'Medical Education Content Developer → Senior Content Manager', body: 'Led ophthalmology education portfolios and a cross-functional content team. Worked across live symposia, webcasts, podcasts, and interactive programs, from faculty collaboration through production and outcomes reporting.' },
+  { date: '2020 / 2022', company: 'Max Planck Florida Institute for Neuroscience', role: 'Scientific writing support', body: 'Contributed literature reviews, clinical references, and editorial assistance for neuroscience research. This was scientific assistance, rather than an employment appointment.' },
+  { date: '2019 / 2020', company: 'Boca Raton Regional Hospital', role: 'Medical Intern', body: 'Clinical rotations in neurology, surgery, and internal medicine. This training continues to inform how I assess evidence and approach physician education.' },
+];
+
+function ExternalLink({ href, children, className = 'text-link' }: { href: string; children: React.ReactNode; className?: string }) {
+  return <a className={className} href={href} target="_blank" rel="noreferrer">{children}<ArrowUpRight size={17} aria-hidden="true" /></a>;
+}
 
 function Field({ paused }: { paused: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -55,36 +77,78 @@ function Field({ paused }: { paused: boolean }) {
 }
 
 export default function App() {
-  const [menu,setMenu]=useState(false);
-  const [paused,setPaused]=useState(false);
-  const [active,setActive]=useState(0);
-  const [expanded,setExpanded]=useState(false);
-  const [career,setCareer]=useState<number|null>(0);
-  const item=work[active];
-  useEffect(()=>{
-    const listener=(e:KeyboardEvent)=>{if(e.key==='Escape')setMenu(false);};
-    window.addEventListener('keydown',listener);
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.08});
-    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-    return ()=>{window.removeEventListener('keydown',listener);observer.disconnect();};
-  },[]);
-  const jobs=[
-    { date:'2026 / PRESENT',company:'Medical Learning Institute',role:'VP, Medical & Scientific Strategy',body:'Lead scientific strategy, evidence synthesis, faculty engagement, educational design, and outcomes measurement across independent medical education. Build the medical-intelligence and portfolio-review systems supporting that work.' },
-    { date:'2022 / 2025',company:'MedEdicus',role:'Senior Content Manager',body:'Promoted from Medical Education Content Developer to Senior Content Manager. Led ophthalmology and other education portfolios, directed a cross-functional content team, and carried programs from faculty insight through production and outcomes.' },
-    { date:'2020 / 2022',company:'Max Planck Florida Institute',role:'Medical Writer / Research Scientist',body:'Supported more than 30 neuroscience grant applications, developed clinical references, and contributed scientific writing and editorial direction for research publications.' },
-    { date:'2019 / 2020',company:'Boca Raton Regional Hospital',role:'Medical Intern',body:'Clinical rotations in neurology, surgery, and internal medicine. A clinical foundation that continues to inform how I assess evidence and design physician education.' },
-  ];
-  return <div className={paused ? "site motion-paused" : "site"}>
+  const [menu, setMenu] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [career, setCareer] = useState<number | null>(0);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const listener = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && menu) { setMenu(false); menuButton.current?.focus(); }
+    };
+    window.addEventListener('keydown', listener);
+    return () => window.removeEventListener('keydown', listener);
+  }, [menu]);
+
+  return <div className={paused ? 'site motion-paused' : 'site'}>
     <a className="skip" href="#main">Skip to content</a>
-    <header className="header"><a className="wordmark" href="#home" aria-label="Fabian Bresan home">fabian bresan<span>MD</span></a><button className="menu-toggle" aria-expanded={menu} aria-controls="navigation" aria-label={menu?'Close menu':'Open menu'} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button><nav id="navigation" className={menu?'open':''} aria-label="Main navigation">{[['Perspective','perspective'],['Selected work','work'],['Experience','experience']].map(([label,id])=><a key={id} href={'#'+id} onClick={()=>setMenu(false)}>{label}</a>)}<a className="nav-contact" href="#contact" onClick={()=>setMenu(false)}>Let’s connect <ArrowUpRight size={15}/></a></nav></header>
+    <header className="header">
+      <a className="wordmark" href="#home" aria-label="Fabian Bresan home">fabian bresan<span>MD</span></a>
+      <button ref={menuButton} className="menu-toggle" aria-expanded={menu} aria-controls="navigation" aria-label={menu ? 'Close menu' : 'Open menu'} onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
+      <nav id="navigation" className={menu ? 'open' : ''} aria-label="Main navigation">
+        {[['About', 'perspective'], ['Selected work', 'work'], ['Experience', 'experience']].map(([label, id]) => <a key={id} href={'#' + id} onClick={() => setMenu(false)}>{label}</a>)}
+        <a className="nav-contact" href="#contact" onClick={() => setMenu(false)}>Let’s connect <ArrowUpRight size={15} /></a>
+      </nav>
+    </header>
     <main id="main">
-      <section id="home" className="hero"><div className="hero-glow"/><div className="hero-art"><Field paused={paused}/></div><div className="hero-content"><p className="eyebrow"><span className="status-dot"/> PHYSICIAN. STRATEGIST. BUILDER.</p><h1>Clinical depth.<br/>A broader <em>perspective.</em></h1><p className="hero-summary">I turn clinical evidence into scientific strategy,<br className="desktop-break"/> physician education, and systems that make both stronger.</p><a className="text-link" href="#work">Explore my work <ArrowDown size={17}/></a></div><div className="hero-bottom"><span>FABIAN BRESAN, MD <span className="muted">/</span> MEDICAL & SCIENTIFIC STRATEGY</span><button className="motion" onClick={()=>setPaused(!paused)} aria-label={paused?'Play background animation':'Pause background animation'}>{paused?<Play size={13}/>:<Pause size={13}/>}<span>{paused?'Play motion':'Pause motion'}</span></button></div></section>
-      <section id="perspective" className="section perspective"><div className="section-label reveal"><span>01 / PERSPECTIVE</span><span>THE PHYSICIAN COMES FIRST</span></div><div className="intro-grid reveal"><h2>Science is the starting point.<br/><em>Judgment gives it direction.</em></h2><div><p className="lead">I’m a physician executive working at the intersection of clinical evidence, medical strategy, and physician education.</p><p>As VP of Medical and Scientific Strategy at Medical Learning Institute, I lead independently developed education across complex therapeutic areas. Ophthalmology is the deepest through-line in my work.</p><p>My background spans clinical training, neuroscience research, and education leadership. It shapes how I read the evidence, work with faculty, and build programs around the decisions physicians face.</p></div></div><div className="pillars reveal"><div><span className="tiny">FOUNDATION</span><h3>Clinical evidence</h3><p>Medical training and scientific scrutiny, applied to questions that matter in practice.</p></div><div><span className="tiny">FOCUS</span><h3>Physician education</h3><p>Practice gaps translated into educational strategy, faculty collaboration, and meaningful assessment.</p></div><div><span className="tiny">OPERATING RANGE</span><h3>Medical intelligence</h3><p>Purpose-built systems for literature surveillance, evidence mapping, and accuracy review.</p></div></div></section>
-      <section id="work" className="section work"><div className="section-label reveal"><span>02 / SELECTED WORK</span><span>EVIDENCE INTO PRACTICE</span></div><div className="section-heading reveal"><h2>Depth in the science.<br/><em>Range in the execution.</em></h2><p>A few ways that clinical thinking<br/>becomes practical work.</p></div><div className="work-tabs" role="tablist" aria-label="Selected work" onKeyDown={e=>{let next=active;if(e.key==='ArrowRight')next=(active+1)%3;else if(e.key==='ArrowLeft')next=(active+2)%3;else if(e.key==='Home')next=0;else if(e.key==='End')next=2;else return;e.preventDefault();setActive(next);setExpanded(false);document.getElementById('work-tab-'+next)?.focus();}}>{work.map((w,i)=><button key={w.category} role="tab" id={'work-tab-'+i} aria-selected={active===i} aria-controls="work-panel" tabIndex={active===i?0:-1} onClick={()=>{setActive(i);setExpanded(false);}}><span>0{i+1}</span>{w.category}<ArrowUpRight size={15}/></button>)}</div><div className="work-panel" role="tabpanel" id="work-panel" aria-labelledby={'work-tab-'+active} tabIndex={0}><div className={'work-art '+item.art} aria-hidden="true"><div className="art-orbit"/><div className="art-orbit second"/><div className="art-orbit third"/><div className="art-core"/><span className="art-caption">{active===0?'THE SCIENCE OF SEEING':active===1?'FROM EVIDENCE TO UNDERSTANDING':'CONNECTED EVIDENCE'}</span></div><div className="work-copy" key={active}><p className="tiny">{item.label}</p><h3>{item.title}</h3><p>{item.description}</p><div className="tags">{item.tags.map(tag=><span key={tag}>{tag}</span>)}</div><button className="text-link" aria-expanded={expanded} aria-controls="work-detail" onClick={()=>setExpanded(!expanded)}> {expanded?'Less detail':'Inside the work'} {expanded?<Minus size={17}/>:<Plus size={17}/>}</button><p id="work-detail" hidden={!expanded} className="detail">{item.detail}</p></div></div></section>
-      <section className="section lens"><div className="section-label reveal"><span>03 / A CLOSER LOOK</span><span>OPHTHALMOLOGY</span></div><div className="lens-grid reveal"><div><p className="eyebrow">A SPECIALTY THAT SHAPES MY PERSPECTIVE</p><h2>Small structures.<br/><em>Profound consequences.</em></h2></div><div><p className="lead">Ophthalmology brings precision, rapidly evolving evidence, and the very human importance of preserving sight into the same conversation.</p><p>My education work spans geographic atrophy, thyroid eye disease, dry eye and ocular-surface disease, and intraocular lenses. That depth sits within a broader portfolio across endocrinology, gastroenterology, neuroscience, and other therapeutic areas.</p><div className="lens-tags"><span>Retina</span><span>Ocular surface</span><span>Thyroid eye disease</span><span>Intraocular lenses</span></div></div></div></section>
-      <section id="experience" className="section experience"><div className="section-label reveal"><span>04 / EXPERIENCE</span><a href="/resume.pdf" target="_blank" rel="noreferrer">View full CV <ArrowUpRight size={14}/></a></div><div className="experience-grid"><div className="reveal"><h2>A clinical foundation.<br/><em>An expanding remit.</em></h2><p>From clinical medicine and neuroscience<br/>to scientific and educational leadership.</p></div><div>{jobs.map((job,i)=><div className="job" key={job.company}><button aria-expanded={career===i} aria-controls={'job-'+i} onClick={()=>setCareer(career===i?null:i)}><span className="tiny">{job.date}</span><span className="job-title"><strong>{job.company}</strong><span>{job.role}</span></span>{career===i?<Minus size={18}/>:<Plus size={18}/>}</button><p id={'job-'+i} hidden={career!==i}>{job.body}</p></div>)}</div></div></section>
-      <section className="section about"><div className="about-photo"><img src="/images/hero.png?v=2" alt="Fabian Bresan, MD" loading="lazy" width="1184" height="864"/></div><div className="about-copy reveal"><p className="tiny">A LITTLE MORE CONTEXT</p><h2>Medicine, philosophy,<br/><em>and a habit of building.</em></h2><p>Before medicine, I studied philosophy. The questions changed, but the discipline of examining assumptions, weighing evidence, and making a reasoned judgment stayed with me.</p><p>I earned my MD at Goethe University Frankfurt and an MA in Philosophy at Heythrop College, University of London. Today, I bring that perspective to scientific strategy and to building the tools that help teams do their work well.</p><div className="about-meta"><span>PALM BEACH GARDENS, FL</span><span>ENGLISH & GERMAN</span></div></div></section>
-      <section id="contact" className="section contact"><p className="eyebrow">START A CONVERSATION</p><h2>What are you<br/><em>working toward?</em></h2><p>Let’s talk about medical strategy, physician education,<br/>and the next challenge worth solving.</p><a className="contact-email" href="mailto:fabianbresan@me.com">fabianbresan@me.com <ArrowUpRight/></a><div className="contact-links"><a href="https://www.linkedin.com/in/fabianbresan/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15}/></a><a href="/resume.pdf" target="_blank" rel="noreferrer">Curriculum vitae <ArrowUpRight size={15}/></a></div></section>
-    </main><footer><span>© {new Date().getFullYear()} Fabian Bresan, MD</span><span>CLINICAL DEPTH. A BROADER PERSPECTIVE.</span><a href="#home">Back to top ↑</a></footer>
+      <section id="home" className="hero">
+        <div className="hero-glow" /><div className="hero-art"><Field paused={paused} /></div>
+        <div className="hero-content">
+          <p className="eyebrow"><span className="status-dot" /> PHYSICIAN. STRATEGIST. BUILDER.</p>
+          <h1>Clinical depth.<br />A broader <em>perspective.</em></h1>
+          <p className="hero-summary">I’m Fabian Bresan, a physician leading medical and scientific strategy at Medical Learning Institute. I turn clinical evidence into physician education, with particular depth in ophthalmology.</p>
+          <div className="hero-actions"><a className="button-primary" href="#work">Explore my work <ArrowDown size={17} /></a><ExternalLink href="/resume.pdf">View CV</ExternalLink></div>
+        </div>
+        <div className="hero-bottom"><span>PALM BEACH GARDENS, FL <span className="muted">/</span> MEDICAL & SCIENTIFIC STRATEGY</span><button className="motion" onClick={() => setPaused(!paused)} aria-label={paused ? 'Play background animation' : 'Pause background animation'}>{paused ? <Play size={13} /> : <Pause size={13} />}<span>{paused ? 'Play motion' : 'Pause motion'}</span></button></div>
+      </section>
+
+      <section id="perspective" className="section introduction">
+        <div className="intro-portrait"><img src="/images/fabian-portrait.jpg" alt="Fabian Bresan, MD" width="1184" height="864" loading="lazy" /></div>
+        <div className="intro-copy"><p className="eyebrow">A PHYSICIAN’S PERSPECTIVE</p><h2>Evidence is where <br /><em>my work begins.</em></h2><p>I work with clinical experts to turn complex science into education that addresses the decisions physicians face. My background in medicine and philosophy shapes how I examine evidence, ask questions, and make a reasoned judgment.</p><p>Alongside that work, I build systems for literature surveillance, evidence mapping, and scientific review.</p><a className="text-link" href="#background">A little more about me <ArrowDown size={17} /></a></div>
+      </section>
+
+      <section id="work" className="section selected-work">
+        <div className="section-label"><span>01 / SELECTED WORK</span><span>PROGRAMS & COLLABORATIONS</span></div>
+        <div className="section-heading"><h2>See the work.</h2><p>A selection of programs I’ve helped bring to life,<br className="desktop-break" /> with the faculty and teams behind them.</p></div>
+        <article className="featured-program" aria-labelledby="picture-title">
+          <a className="feature-image-link" href="https://www.mlieducation.org/ptqc26/" target="_blank" rel="noreferrer" aria-label="View Picture This program page"><img src="/images/portfolio/picture-this-asrs-2026.jpg" alt="Picture This: Sharper Focus on Geographic Atrophy. Imaging-Based Strategies for Retina Specialists. Original MLI program artwork." width="1920" height="600" loading="lazy" /></a>
+          <div className="feature-body"><div><p className="eyebrow">MLI / LIVE SYMPOSIUM / JULY 2026</p><h3 id="picture-title">Picture This:<br /><em>Sharper Focus on Geographic Atrophy</em></h3><p className="faculty">With Arshad M. Khanani, MD, MA, FASRS<br />and Glenn J. Jaffe, MD</p><p className="event-location">Montréal · Presented in conjunction with ASRS 2026</p></div><div><p className="role-label">MY CONTRIBUTION</p><p>I led scientific direction for this imaging-focused education program, working with retina specialists and the MLI team to connect the evidence with educational design.</p><p>The symposium paired imaging, clinical cases, and faculty discussion to explore GA detection and management. It was offered in person and by livestream.</p><ExternalLink href="https://www.mlieducation.org/ptqc26/">Explore the program</ExternalLink></div></div>
+        </article>
+        <div className="program-grid">{programs.map(program => <article key={program.id} className={'program-card ' + program.className} aria-labelledby={program.id}>
+          <a className="program-image" href={program.href} target="_blank" rel="noreferrer" aria-label={program.action + ': ' + program.title}><img src={program.image} alt={program.title + ': ' + program.subtitle + '. Original MedEdicus program artwork.'} width="3290" height="1856" loading="lazy" /></a>
+          <div className="program-body"><p className="eyebrow">{program.label}</p><h3 id={program.id}>{program.title}</h3><p className="program-subtitle">{program.subtitle}</p><p className="faculty">{program.faculty}</p><p>{program.description}</p><ExternalLink href={program.href}>{program.action}</ExternalLink></div>
+        </article>)}</div>
+        <p className="portfolio-note">Selected programs from my work at MLI and MedEdicus. Original artwork belongs to the respective providers. Historical programs are shown as work examples; credit availability may have changed.</p>
+      </section>
+
+      <section id="systems" className="section systems">
+        <div className="section-label"><span>02 / BEHIND THE WORK</span><span>MEDICAL INTELLIGENCE</span></div>
+        <div className="systems-grid"><div><h2>Better tools for<br /><em>scientific judgment.</em></h2><p>I design and build medical-intelligence infrastructure that supports human scientific review. The daily work includes finding relevant literature, connecting claims to their sources, and auditing scientific accuracy.</p><div className="workflow" aria-label="Scientific review workflow"><span>Find the evidence</span><ArrowUpRight size={17} /><span>Trace the claim</span><ArrowUpRight size={17} /><span>Review the science</span></div></div>
+        <div className="notes"><p className="eyebrow">FROM MY NOTEBOOK</p><ExternalLink href="https://www.linkedin.com/feed/update/urn:li:activity:7470487164934459392/" className="note-link"><span><BookOpen size={22} /><strong>What do the citations actually say?</strong><span>My experience using scite to look beyond citation counts.</span></span></ExternalLink><ExternalLink href="https://www.linkedin.com/feed/update/urn:li:activity:7472613054715789312/" className="note-link"><span><Microscope size={22} /><strong>Why I build with a persistent workspace</strong><span>How I organize the context behind tools and analyses.</span></span></ExternalLink></div></div>
+      </section>
+
+      <section id="experience" className="section experience">
+        <div className="section-label"><span>03 / EXPERIENCE</span><ExternalLink href="/resume.pdf">View full CV</ExternalLink></div>
+        <div className="experience-grid"><div><h2>Medicine.<br />Education.<br /><em>Scientific leadership.</em></h2><p>Clinical training, scientific writing, and education leadership inform the work I do today.</p></div><div>{jobs.map((job, index) => <div className="job" key={job.company}><button aria-expanded={career === index} aria-controls={'job-' + index} onClick={() => setCareer(career === index ? null : index)}><span className="tiny">{job.date}</span><span className="job-title"><strong>{job.company}</strong><span>{job.role}</span></span>{career === index ? <Minus size={18} /> : <Plus size={18} />}</button><p id={'job-' + index} hidden={career !== index}>{job.body}</p></div>)}</div></div>
+      </section>
+
+      <section id="background" className="section background">
+        <div className="background-copy"><p className="eyebrow">BEYOND THE JOB TITLE</p><h2>Medicine, philosophy,<br /><em>and a sense of responsibility.</em></h2><p>Before medicine, I studied philosophy. I earned my MA at Heythrop College, University of London, and later my MD at Goethe University Frankfurt. The habit of examining assumptions has stayed with me.</p><p>I also served as a volunteer community member of Nova Southeastern University’s Institutional Animal Care and Use Committee, contributing a community perspective to the care and humane treatment of animals in research.</p><ExternalLink href="https://www.linkedin.com/feed/update/urn:li:activity:7482434621847154688/">The story behind this photo</ExternalLink><div className="about-meta"><span>PALM BEACH GARDENS, FL</span><span>ENGLISH & GERMAN</span></div></div>
+        <figure className="recognition-photo"><img src="/images/fabian-nsu-recognition.jpg" alt="Fabian holding a plaque recognizing his volunteer service on Nova Southeastern University’s Institutional Animal Care and Use Committee" width="1130" height="1392" loading="lazy" /><figcaption>Recognition for volunteer service at Nova Southeastern University.</figcaption></figure>
+      </section>
+
+      <section id="contact" className="section contact"><p className="eyebrow">LET’S CONNECT</p><h2>Good work starts<br /><em>with a conversation.</em></h2><p>I welcome conversations about medical and scientific strategy,<br className="desktop-break" /> physician education, and ophthalmology.</p><a className="email" href="mailto:fabianbresan@me.com">fabianbresan@me.com <ArrowUpRight size={28} /></a><div className="contact-links"><ExternalLink href="https://www.linkedin.com/in/fabianbresan/">LinkedIn</ExternalLink><ExternalLink href="/resume.pdf">Curriculum vitae</ExternalLink></div></section>
+    </main>
+    <footer><span>© {new Date().getFullYear()} Fabian Bresan, MD</span><a href="#home">Back to top ↑</a></footer>
   </div>;
 }
