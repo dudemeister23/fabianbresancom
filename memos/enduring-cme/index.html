@@ -244,6 +244,9 @@ main:focus { outline: none; }
   padding-block: 8px;
 }
 .site-footer a { color: var(--footer-link); font-size: inherit; }
+.site-footer a.quiet-colophon { color: var(--footer-fg); font-weight: 500; }
+.site-footer a.quiet-colophon:hover { color: var(--footer-link); }
+.site-footer .footer-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; }
 .site-footer a:hover { text-decoration: underline; }
 .site-footer a:focus-visible { outline-color: var(--footer-link); }
 @media (max-width: 680px) {
@@ -328,7 +331,7 @@ main { padding: clamp(20px, 4vw, 48px) var(--gutter) 60px; }
 <div class="wrap">
 <span>&#169; 2026 Fabian Bresan, MD</span>
 <span>Independent personal desk. Views are my own.</span>
-<a href="#home">Back to top ↑</a>
+<div class="footer-nav"><a class="quiet-colophon" href="/private/">Reading room</a><a href="#home">Back to top ↑</a></div>
 </div>
 </footer>
 </body>

@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#ffffff" />
+<title>Where Privileged Hospital Records Actually Beat Frontier AI | Fabian Bresan, MD</title>
+<meta name="description" content="Proprietary academic hospital archives add little when first-in-class trial signals shout, and become irreplaceable in rare heterogeneous disease and crowded blockbuster margin fights.">
+<link rel="canonical" href="https://fabianbresan.com/memos/clinical-data-moats/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Where Privileged Hospital Records Actually Beat Frontier AI">
+<meta property="og:description" content="Proprietary academic hospital archives add little when first-in-class trial signals shout, and become irreplaceable in rare heterogeneous disease and crowded blockbuster margin fights.">
+<meta property="og:url" content="https://fabianbresan.com/memos/clinical-data-moats/">
+<meta property="og:image" content="https://fabianbresan.com/images/memos/clinical-data-moats-og.jpg">
+<meta property="og:image:alt" content="Where Privileged Hospital Records Actually Beat Frontier AI">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600;1,6..72,700&amp;display=swap">
+<style>/* Shared by the homepage and the self-contained memo pages. */
+:root {
+  --paper: #ffffff;
+  --stone: #f5f4f0;
+  --ink: #121212;
+  --body: #262626;
+  --muted: #595954;
+  --crimson: #b82420;
+  --crimson-dark: #931c19;
+  --navy: #1d4e7a;
+  --line: #d9d8d2;
+  --strong-line: #121212;
+  --footer-bg: #171717;
+  --footer-fg: #b8b6ae;
+  --footer-link: #ffffff;
+  --rule: 1px solid var(--line);
+  --serif: 'Newsreader', Georgia, serif;
+  --sans: 'DM Sans', -apple-system, Arial, sans-serif;
+  --h-weight: 600;
+  --gutter: clamp(16px, 4vw, 40px);
+  --header: 71px;
+  color: var(--body);
+  background: var(--paper);
+  font: 400 100%/1.6 var(--sans);
+  font-optical-sizing: auto;
+  scroll-padding-top: calc(var(--header) + 16px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ol, ul { list-style: none; padding: 0; }
+body { overflow-wrap: anywhere; }
+img { width: 100%; height: auto; display: block; }
+svg { display: block; flex-shrink: 0; }
+[hidden] { display: none !important; }
+p { text-wrap: pretty; }
+h1, h2, h3, strong { color: var(--ink); }
+h1, h2, .memo-title, .roles h3 {
+  font: var(--h-weight) 2.5rem/1.06 var(--serif);
+  letter-spacing: -.025em;
+}
+h1 em, h2 em { color: var(--crimson); }
+code { font: .88em ui-monospace, monospace; background: var(--stone); padding: .1em .32em; }
+.wrap { width: min(1040px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.rubric { font: 700 .8125rem/1.45 var(--sans); color: var(--crimson); }
+.date, .byline, .site-footer { font-variant-numeric: tabular-nums; }
+
+a, button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3em;
+  min-height: 44px;
+  max-width: 100%;
+  text-decoration: none;
+  color: var(--crimson);
+  font: 600 .9rem/1.4 var(--sans);
+  transition: color .15s, background-color .15s;
+}
+a svg, .memo-action svg { width: 1.05em; height: 1.05em; }
+a:hover { color: var(--crimson-dark); }
+button { background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+main:focus { outline: none; }
+.skip { position: fixed; z-index: 10; top: 12px; left: 12px; padding-inline: 18px; background: var(--paper); }
+.skip:not(:focus) { transform: translateY(-160%); }
+.text-link { text-decoration: underline; text-underline-offset: .27em; text-decoration-thickness: 1px; }
+.primary { background: var(--ink); color: var(--paper); padding: 10px 20px; }
+.primary:hover { color: var(--paper); background: var(--crimson); }
+
+/* Masthead */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(255, 255, 255, .96);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-top: 4px solid var(--crimson);
+  border-bottom: 1px solid var(--strong-line);
+}
+.masthead-inner, #navigation { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.masthead-inner { min-height: calc(var(--header) - 5px); }
+.wordmark {
+  gap: 14px;
+  color: var(--ink);
+  font: 700 1.34rem/1.1 var(--serif);
+  letter-spacing: -.025em;
+}
+.wordmark .region {
+  padding-left: 14px;
+  border-left: var(--rule);
+  font: 700 .72rem/1.5 var(--sans);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.menu-toggle { display: none; color: var(--ink); width: 44px; font-size: 1.4rem; }
+#navigation a { font-weight: 500; color: var(--body); }
+#navigation a:hover, .wordmark:hover { color: var(--crimson); }
+#navigation .nav-contact {
+  min-height: 34px;
+  padding: 8px 14px;
+  font-weight: 600;
+  font-size: .8rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+#navigation .nav-contact:hover { background: var(--crimson); }
+
+@media (min-width: 861px) {
+  #navigation a + a:not(.nav-contact)::before {
+    content: "";
+    margin-right: 12px;
+    height: 1.15em;
+    border-left: var(--rule);
+  }
+}
+@media (min-width: 861px) and (max-width: 970px) {
+  .wordmark, #navigation { gap: 10px; }
+  .wordmark .region { padding-left: 10px; font-size: .68rem; }
+  #navigation a { font-size: .84rem; }
+  #navigation a + a:not(.nav-contact)::before { margin-right: 6px; }
+  #navigation .nav-contact { padding-inline: 10px; }
+}
+@media (max-width: 860px) {
+  :root { --header: 62px; }
+  .menu-toggle { display: inline-flex; }
+  #navigation {
+    display: none;
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    max-height: calc(100dvh - var(--header));
+    overflow-y: auto;
+    padding: 4px var(--gutter) 16px;
+    border-block: 1px solid var(--strong-line);
+    background: var(--paper);
+  }
+  #navigation.open { display: block; }
+  #navigation a { display: flex; justify-content: space-between; padding-block: 12px; font-size: 1rem; border-bottom: var(--rule); }
+  #navigation .nav-contact { min-height: 44px; font-size: .95rem; margin-top: 12px; border: 0; }
+}
+@media (max-width: 500px) {
+  .wordmark .region { display: none; }
+}
+
+/* Reader and standalone article */
+.memo-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  color: var(--muted);
+  font: 500 .78rem/1.4 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.memo-meta span + span { border-left: 1px solid currentColor; padding-left: 9px; line-height: 1; }
+.reader-title { font-size: clamp(1.9rem, 4.9vw, 3.05rem); margin-block: 23px 12px; text-wrap: pretty; }
+.deck { color: var(--muted); font-size: clamp(1rem, 1.9vw, 1.12rem); line-height: 1.55; }
+.byline { font-size: .84rem; font-weight: 600; margin-block: 15px 24px; padding-bottom: 16px; border-bottom: var(--rule); }
+.memo-hero { border: var(--rule); background: var(--paper); margin-bottom: 26px; }
+.memo-hero > :is(svg, img), .memo-hero > div > svg { width: 100%; height: auto; display: block; }
+:is(.memo-hero, .memo-thumbnail) [font-family*="Mono"] { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.plate-header, .memo-hero figcaption { padding: 10px 14px; font: 400 .8rem/1.45 var(--sans); color: var(--muted); }
+.plate-header { position: relative; margin-top: -1px; border-top: 1px solid var(--strong-line); padding-top: 14px; }
+.plate-header strong { display: block; font-size: .9rem; }
+.memo-hero figcaption { border-top: var(--rule); }
+.memo-body, .reader section:not(.sources), .background-copy > p:not(.rubric) { font: 400 1.12rem/1.74 var(--serif); }
+.memo-body p + p { margin-top: 18px; }
+@media (min-width: 361px) {
+  .lede::first-letter {
+    float: left;
+    margin: .08em .09em 0 0;
+    font: var(--h-weight) 3.65em/.86 var(--serif);
+    color: var(--crimson);
+  }
+}
+.memo-body .pivot {
+  position: relative;
+  border-top: 2px solid var(--strong-line);
+  border-bottom: var(--rule);
+  margin-block: 28px;
+  padding-block: 20px 16px;
+  color: var(--ink);
+  font: var(--h-weight) clamp(1.35rem, 2.7vw, 1.65rem)/1.25 var(--serif);
+  letter-spacing: -.025em;
+}
+.plate-header::before, .pivot::before, .section-rule::before, .facts h2::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 36px;
+  height: 4px;
+  background: var(--crimson);
+}
+.pivot::before { top: -2px; }
+.sources { border-top: var(--rule); margin-top: 32px; padding-top: 18px; }
+.sources :is(h2, h3) { font: 700 .88rem/1.5 var(--sans); letter-spacing: normal; margin-bottom: 10px; }
+.sources ol { list-style: decimal; padding-left: 20px; color: var(--muted); font-size: .83rem; }
+.sources li + li { margin-top: 8px; }
+.sources a { display: inline; font: 500 .86rem/1.55 var(--sans); text-decoration: underline; text-underline-offset: .22em; }
+.sources svg { display: inline; vertical-align: text-bottom; }
+.memo-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 2px solid var(--strong-line);
+}
+
+/* Colophon */
+.site-footer { color: var(--footer-fg); background: var(--footer-bg); border-top: 3px solid var(--crimson); font-size: .79rem; }
+.site-footer .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding-block: 8px;
+}
+.site-footer a { color: var(--footer-link); font-size: inherit; }
+.site-footer a.quiet-colophon { color: var(--footer-fg); font-weight: 500; }
+.site-footer a.quiet-colophon:hover { color: var(--footer-link); }
+.site-footer .footer-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; }
+.site-footer a:hover { text-decoration: underline; }
+.site-footer a:focus-visible { outline-color: var(--footer-link); }
+@media (max-width: 680px) {
+  .site-footer .wrap { flex-direction: column; align-items: flex-start; padding-block: 20px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+body { background: var(--stone); }
+main { padding: clamp(20px, 4vw, 48px) var(--gutter) 60px; }
+.sheet {
+  max-width: 780px;
+  margin-inline: auto;
+  background: var(--paper);
+  border: var(--rule);
+  border-top: 4px solid var(--crimson);
+  padding: clamp(24px, 4vw, 48px) clamp(18px, 5vw, 58px);
+}
+@media (max-width: 520px) {
+  main { padding: 12px 0 28px; }
+  .sheet { border-inline: none; padding-inline: var(--gutter); }
+}</style>
+<noscript><style>@media(max-width:860px){.menu-toggle{display:none}.masthead-inner{flex-wrap:wrap}#navigation{position:static;display:flex;flex-wrap:wrap;gap:8px 14px;border:0;padding:0 0 12px}#navigation a{margin:0;border:0}}</style></noscript>
+</head>
+<body id="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+<div class="wrap masthead-inner">
+<a class="wordmark" href="/">Fabian Bresan, MD<span class="region">South FL · US / DACH</span></a>
+<button type="button" class="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Open menu">☰</button>
+<nav id="navigation" aria-label="Main navigation">
+<a href="/#memos">Memos</a>
+<a href="/#track-record">Track Record</a>
+<a href="/#background">Background</a>
+<a href="/#contact" class="nav-contact">Start a conversation ↗</a>
+</nav>
+</div>
+</header>
+<script>(function initializeMemoMenu() {
+  const header = document.querySelector('.masthead');
+  const toggle = header.querySelector('.menu-toggle');
+  const nav = header.querySelector('nav');
+  function setOpen(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    toggle.textContent = open ? '×' : '☰';
+    nav.classList.toggle('open', open);
+  }
+  toggle.addEventListener('click', () => {
+    toggle.focus({ preventScroll: true });
+    setOpen(!nav.classList.contains('open'));
+  });
+  header.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      setOpen(false);
+      toggle.focus({ preventScroll: true });
+    }
+  });
+  header.addEventListener('focusout', event => {
+    if (!header.contains(event.relatedTarget)) setOpen(false);
+  });
+  nav.addEventListener('click', () => setOpen(false));
+  window.matchMedia('(max-width: 860px)').addEventListener('change', () => setOpen(false));
+})();</script>
+<main id="main" tabindex="-1">
+<article class="sheet">
+<div class="memo-meta"><span class="rubric">Clinical data moats</span><span>Memo 08</span></div>
+<h1 class="reader-title">Where Privileged Hospital Records Actually Beat Frontier AI</h1>
+<p class="deck">Proprietary academic hospital archives add little when first-in-class trial signals shout, and become irreplaceable in rare heterogeneous disease and crowded blockbuster margin fights.</p>
+<p class="byline">Fabian Bresan, MD · Dec 2026 · 2 min read</p>
+<figure class="memo-hero"><img src="/images/memos/clinical-data-moats.jpg" alt="Editorial illustration contrasting a physician observing a towering crimson bell-curve peak on the left with a physician holding a magnifying glass to uncover a subtle crimson waveform trace buried inside a tall stack of hospital charts on the right"></figure>
+<div class="memo-body"><p class="lede">A fashionable debate in medical AI sets frontier models lacking hospital records against smaller specialist tools built atop locked clinical archives. The framing flatters whichever side a speaker happens to fund, yet it overlooks the simplest variable in clinical science.</p><p>Whether proprietary patient records create a durable moat depends on statistical effect size and class maturity, not merely on signing a health-system contract. When a first-in-class medicine delivers a massive, unmistakable benefit, ordinary randomized trials and routine insurance claims clear the evidentiary bar with room to spare. Once-weekly semaglutide produced 14.9% mean weight loss against 2.4% on placebo in its pivotal obesity trial, and cut major cardiovascular events by 20% across 17,604 adults without diabetes in SELECT. No exclusive network of academic medical centers was required to detect an effect of that magnitude.</p><p class="pivot">Privileged hospital data adds little when a first-in-class signal shouts, and becomes irreplaceable once the signal whispers.</p><p>That leaves two narrower pockets where rich, multimodal clinical records truly beat general models trained on the open web. The first is rare, heterogeneous, or slow-progressing disease, where cohorts stay tiny and the real natural history lies buried inside unstructured physician notes, raw waveforms, and digitized pathology rather than tidy billing codes. Regulators acknowledge as much through FDA guidance supporting natural-history studies and externally controlled arms when conventional trials falter.</p><p>The second pocket opens inside hyper-crowded blockbuster classes once every rival clears baseline efficacy. As metabolic therapy matures, head-to-head trials like SURMOUNT-5 narrow the fight to relative margins, while an analysis of 125,474 US adults in <em>JAMA Network Open</em> found 64.8% of patients without type 2 diabetes stopping GLP-1 therapy within a year. At that altitude, the advantage belongs to whoever reads tolerability, discontinuation, and fragile subgroups scattered across routine charts.</p></div>
+<section class="sources" aria-labelledby="sources-heading"><h2 id="sources-heading">Grounded sources</h2><ol><li><a href="https://pubmed.ncbi.nlm.nih.gov/33567185/" target="_blank" rel="noreferrer">Wilding JPH et al. Once-Weekly Semaglutide in Adults with Overweight or Obesity. New England Journal of Medicine, 2021</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/37952131/" target="_blank" rel="noreferrer">Lincoff AM et al. Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes. New England Journal of Medicine, 2023</a></li><li><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/rare-diseases-natural-history-studies-drug-development" target="_blank" rel="noreferrer">FDA Draft Guidance: Rare Diseases: Natural History Studies for Drug Development, March 2019</a></li><li><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-design-and-conduct-externally-controlled-trials-drug-and-biological-products" target="_blank" rel="noreferrer">FDA Draft Guidance: Considerations for the Design and Conduct of Externally Controlled Trials for Drug and Biological Products, February 2023</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/40353578/" target="_blank" rel="noreferrer">Aronne LJ et al. Tirzepatide as Compared with Semaglutide for the Treatment of Obesity. New England Journal of Medicine, 2025</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/39888616/" target="_blank" rel="noreferrer">Rodriguez PJ et al. Discontinuation and Reinitiation of Dual-Labeled GLP-1 Receptor Agonists Among US Adults With Overweight or Obesity. JAMA Network Open, 2025</a></li></ol></section>
+<footer class="memo-footer">
+<a class="text-link" href="/#memos">← All memos on fabianbresan.com</a>
+<a class="primary" href="mailto:fabianbresan@me.com?subject=Where%20Privileged%20Hospital%20Records%20Actually%20Beat%20Frontier%20AI">Discuss this memo ↗</a>
+</footer>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<span>&#169; 2026 Fabian Bresan, MD</span>
+<span>Independent personal desk. Views are my own.</span>
+<div class="footer-nav"><a class="quiet-colophon" href="/private/">Reading room</a><a href="#home">Back to top ↑</a></div>
+</div>
+</footer>
+</body>
+</html>
